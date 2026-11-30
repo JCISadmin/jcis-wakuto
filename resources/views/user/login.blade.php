@@ -432,7 +432,7 @@
             <div class="sm:mx-auto sm:w-full sm:max-w-3xl mt-2 mb-0.5">
                 <div class="bg-white py-2 px-4 shadow sm:rounded-lg sm:px-10 text-base">
                     <h2 class="text-lg font-semibold mb-1">お知らせ</h2>
-                    <ul class="space-y-0.5">
+                    <ul class="space-y-0.5 {{ count($infomations) >= config('hds.infomation.viewCount') ? 'max-h-24 overflow-y-auto' : '' }}">
                         @foreach($infomations as $infomation)
                             <li>
                                 <a href="{{ route('userInfomationDetail', ['infomationId' => $infomation->infomationId]) }}" class="flex items-center flex-nowrap gap-x-1 py-1 text-gray-900 hover:text-gray-800 hover:bg-gray-50 rounded">

@@ -39,7 +39,7 @@ class LoginController extends Controller
         $this->actionLog(__CLASS__, __FUNCTION__);
 
         $model = new TInfomation();
-        $infomations = $model->getPublicList(3);
+        $infomations = $model->getPublicList(config('hds.infomation.limit'));
 
 
         $ary = [
