@@ -192,4 +192,9 @@ return [
         3
     ],
 
+    'infomation' => [
+        'viewCount' => 4,
+        'limit' => null
+    ],
+
 ];

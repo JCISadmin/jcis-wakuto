@@ -125,7 +125,7 @@ class TInfomation extends BaseModel
      * @param int $limit
      * @return \Illuminate\Support\Collection
      */
-    public function getPublicList($limit = 3)
+    public function getPublicList($limit = null)
     {
         $connection = DB::connection($this->searchDBConnection);
         $query = $connection->table($this->table);
@@ -138,7 +138,7 @@ class TInfomation extends BaseModel
         });
         $query->orderBy('infoDate', 'desc');
         $query->orderBy('infomationId', 'desc');
-        $query->limit($limit);
+        if (!is_null($limit)) $query->limit($limit);
 
         return $query->get();
     }
